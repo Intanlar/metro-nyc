@@ -1,5 +1,7 @@
 # Implementasi Hadoop dan Machine Learning untuk Analisis Pola serta Prediksi Jumlah Penumpang Subway NYC
 
+https://metro-nyc-dhjed6vnywdvgk37t7qoms.streamlit.app/
+
 ## Deskripsi Proyek
 Proyek ini menganalisis pola jumlah penumpang subway New York City berdasarkan stasiun dan waktu menggunakan data historis MTA. Hadoop dan Apache Spark digunakan untuk pengolahan data, sedangkan Machine Learning digunakan untuk membangun model prediksi jumlah penumpang.
 
