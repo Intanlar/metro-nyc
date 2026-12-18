@@ -6,9 +6,24 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-# =====================================================
-# KONFIGURASI
-# =====================================================
+from pathlib import Path
+import pandas as pd
+import json
+
+BASE_DIR = Path(__file__).resolve().parent
+
+EDA_DIR = BASE_DIR / "data" / "eda"
+MODEL_DIR = BASE_DIR / "data" / "model"
+
+hourly = pd.read_csv(EDA_DIR / "hourly_pattern.csv")
+weekday = pd.read_csv(EDA_DIR / "weekday_weekend_pattern.csv")
+stations = pd.read_csv(EDA_DIR / "top_10_stations.csv")
+monthly = pd.read_csv(EDA_DIR / "monthly_pattern.csv")
+
+with open(EDA_DIR / "data_quality.json") as f:
+    quality = json.load(f)
+
+metrics = pd.read_json(MODEL_DIR / "model_metrics.json")
 
 BASE = Path(__file__).parent
 EDA = BASE / "data" / "eda"
