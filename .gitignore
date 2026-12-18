@@ -1,0 +1,21 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset mentah dan data berukuran besar
+data/raw/
+data/processed/
+data/cleaned/
+data/features/
+
+# Model Spark lokal
+models/
+
+# File sementara
+*.log
+.DS_Store
