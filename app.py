@@ -6,28 +6,24 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from pathlib import Path
-import pandas as pd
-import json
+BASE = Path(__file__).resolve().parent
 
-BASE_DIR = Path(__file__).resolve().parent
+# Dukung dua struktur repository:
+# 1) data/eda dan data/model
+# 2) eda dan model langsung di root repository
+def find_data_dir(folder_name):
+    candidates = [
+        BASE / "data" / folder_name,
+        BASE / folder_name,
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    # Kembalikan lokasi standar agar pesan file yang hilang tetap jelas.
+    return candidates[0]
 
-EDA_DIR = BASE_DIR / "data" / "eda"
-MODEL_DIR = BASE_DIR / "data" / "model"
-
-hourly = pd.read_csv(EDA_DIR / "hourly_pattern.csv")
-weekday = pd.read_csv(EDA_DIR / "weekday_weekend_pattern.csv")
-stations = pd.read_csv(EDA_DIR / "top_10_stations.csv")
-monthly = pd.read_csv(EDA_DIR / "monthly_pattern.csv")
-
-with open(EDA_DIR / "data_quality.json") as f:
-    quality = json.load(f)
-
-metrics = pd.read_json(MODEL_DIR / "model_metrics.json")
-
-BASE = Path(__file__).parent
-EDA = BASE / "data" / "eda"
-MODEL = BASE / "data" / "model"
+EDA = find_data_dir("eda")
+MODEL = find_data_dir("model")
 
 st.set_page_config(
     page_title="Metro NYC Analytics",
@@ -69,6 +65,30 @@ comparison = load_csv(MODEL / "model_comparison.csv")
 importance = load_csv(MODEL / "feature_importance.csv")
 predictions = load_csv(MODEL / "prediction_sample.csv")
 split_month = load_csv(MODEL / "train_test_by_month.csv")
+
+# Diagnostik lokasi dan file: membantu menemukan file yang belum ter-upload ke GitHub.
+with st.sidebar.expander("Diagnostik file aplikasi"):
+    st.caption(f"Folder EDA: {EDA.relative_to(BASE) if EDA.is_relative_to(BASE) else EDA}")
+    st.caption(f"Folder model: {MODEL.relative_to(BASE) if MODEL.is_relative_to(BASE) else MODEL}")
+    required_files = [
+        EDA / "hourly_pattern.csv",
+        EDA / "weekday_weekend_pattern.csv",
+        EDA / "top_10_stations.csv",
+        EDA / "monthly_pattern.csv",
+        EDA / "data_quality.json",
+        MODEL / "model_metrics.json",
+        MODEL / "model_comparison.csv",
+        MODEL / "feature_importance.csv",
+        MODEL / "prediction_sample.csv",
+        MODEL / "train_test_by_month.csv",
+    ]
+    missing_files = [str(p.relative_to(BASE)) for p in required_files if not p.is_file()]
+    if missing_files:
+        st.error("File berikut belum ditemukan:")
+        for missing in missing_files:
+            st.write(f"- `{missing}`")
+    else:
+        st.success("Semua file data utama ditemukan.")
 
 # =====================================================
 # NAVIGASI
@@ -299,6 +319,12 @@ elif page == "2. Data Understanding":
 elif page == "3. Exploratory Data Analysis":
 
     st.header("3. Exploratory Data Analysis")
+
+    if hourly.empty and weekly.empty and stations.empty and monthly.empty:
+        st.error(
+            "Data EDA belum terbaca. Periksa folder data/eda atau eda "
+            "di repository GitHub. Buka Diagnostik file aplikasi di sidebar."
+        )
 
     if not hourly.empty:
         st.subheader("A. Pola rata-rata ridership berdasarkan jam")
