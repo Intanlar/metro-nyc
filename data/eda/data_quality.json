@@ -1,0 +1,20 @@
+{
+    "total_rows": 7034112,
+    "valid_ridership": 6880050,
+    "missing_ridership": 154062,
+    "missing_percent": 2.1902124959056666,
+    "duplicate_timestamp_station": 0,
+    "min": 1.0,
+    "max": 20168.0,
+    "mean": 302.26683279918024,
+    "stddev": 618.4686809538754,
+    "zero_count": 0,
+    "q1": 34.0,
+    "median": 122.0,
+    "q3": 322.0,
+    "iqr": 288.0,
+    "outlier_lower_bound": -398.0,
+    "outlier_upper_bound": 754.0,
+    "outlier_count_iqr": 620567,
+    "outlier_percent_valid": 9.019803635148001
+}
