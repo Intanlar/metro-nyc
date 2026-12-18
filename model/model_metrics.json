@@ -1,0 +1,19 @@
+{
+    "cutoff_date": "2023-08-01",
+    "train_rows": 5221455,
+    "test_rows": 1377176,
+    "training_sample_rows": 500000,
+    "best_model": "Linear Regression",
+    "models": {
+        "Linear Regression": {
+            "MAE": 49.43943835823593,
+            "RMSE": 142.52305929282687,
+            "R2": 0.9585288760772579
+        },
+        "Random Forest": {
+            "MAE": 55.371743248515315,
+            "RMSE": 235.08468534823962,
+            "R2": 0.8871700984777656
+        }
+    }
+}
